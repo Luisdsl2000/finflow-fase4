@@ -1,0 +1,121 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+
+@theme {
+  --color-fundo: #f3f5fb;
+  --color-menu: #121629;
+  --color-tinta: #17213a;
+  --color-suave: #4e5d75;
+  --color-acao: #2753db;
+  --color-linha: #d8e0ef;
+  --color-alerta: #fff0e4;
+  --color-alerta-texto: #853419;
+  --color-excesso: #a32540;
+  --color-contai: #5a3db4;
+}
+
+@layer components {
+  .nav-link {
+    @apply rounded-xl px-3 py-2.5 font-semibold hover:bg-white/15;
+  }
+
+  .nav-link[aria-current] {
+    @apply bg-acao;
+  }
+
+  .botao {
+    @apply inline-flex min-h-11 items-center justify-center rounded-xl border px-4 py-2 text-center text-sm font-semibold;
+  }
+
+  .botao-primario {
+    @apply border-transparent bg-acao text-white hover:bg-blue-800;
+  }
+
+  .botao-secundario {
+    @apply border-linha bg-white text-tinta hover:bg-fundo;
+  }
+
+  .campo {
+    @apply mt-1 block min-h-11 w-full rounded-lg border border-linha bg-white px-3 py-2;
+  }
+
+  .painel {
+    @apply min-w-0 rounded-2xl border border-linha bg-white p-4 sm:p-6;
+  }
+
+  .titulo-bloco {
+    @apply text-xl font-bold tracking-tight sm:text-2xl;
+  }
+
+  .rotulo {
+    @apply text-sm font-semibold text-suave;
+  }
+
+  .cartao-meta {
+    @apply min-w-0 rounded-2xl bg-fundo p-4;
+  }
+
+  .numero-meta {
+    @apply mt-2 break-words text-2xl font-bold tracking-tight;
+  }
+
+  .categoria {
+    @apply min-w-0 scroll-mt-4 rounded-xl border border-transparent px-3 py-2;
+  }
+
+  .categoria:target {
+    @apply border-acao bg-blue-50;
+  }
+
+  .categoria [data-situacao] {
+    @apply text-suave;
+  }
+
+  .acima-limite {
+    --cor-barra: var(--color-excesso);
+  }
+
+  .acima-limite [data-situacao] {
+    @apply font-semibold text-excesso;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-acao);
+  outline-offset: 3px;
+}
+
+nav :focus-visible {
+  outline-color: white;
+}
+
+progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 0.5rem;
+  margin-block: 0.65rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-linha);
+}
+
+progress::-webkit-progress-bar {
+  border-radius: 999px;
+  background: var(--color-linha);
+}
+
+progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: var(--cor-barra, var(--color-acao));
+}
+
+progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: var(--cor-barra, var(--color-acao));
+}
+
+.valores-ocultos [data-valor] {
+  visibility: hidden;
+}

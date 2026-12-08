@@ -1,0 +1,11 @@
+{
+  "devDependencies": {
+    "@tailwindcss/cli": "4.1.17",
+    "tailwindcss": "4.1.17"
+  },
+  "name": "finflow-fase4",
+  "version": "1.0.0",
+  "scripts": {
+    "build:css": "tailwindcss -i ./css/entrada.css -o ./css/estilos.css"
+  }
+}
