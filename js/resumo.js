@@ -15,6 +15,11 @@ let registrosManuais = 6;
 
 const moeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 const numero = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
+const formatoCampoValor = new Intl.NumberFormat("pt-BR", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+});
+const valorMaximo = 9_999_999_999;
 
 const categorias = Array.from(document.querySelectorAll("[data-categoria]"), (cartao) => ({
   cartao,
@@ -110,15 +115,76 @@ function mostrarFormulario(aberto) {
 botaoGasto.addEventListener("click", () => mostrarFormulario(painelGasto.hidden));
 document.getElementById("cancelar-gasto").addEventListener("click", () => mostrarFormulario(false));
 
-campoValor.addEventListener("input", () => campoValor.setCustomValidity(""));
+function preencherCampoValor(digitos, digitosDepoisDoCursor = 0) {
+  campoValor.value = digitos ? formatoCampoValor.format(Number(digitos) / 100) : "";
+
+  // Mantém o cursor perto dos dígitos editados quando a máscara insere um separador.
+  const posicoes = [...campoValor.value.matchAll(/\d/g)];
+  const anterior = posicoes.at(-1 - digitosDepoisDoCursor);
+  const cursor = anterior ? anterior.index + 1 : 0;
+  campoValor.setSelectionRange(cursor, cursor);
+}
+
+function aplicarMascara(tipoEdicao) {
+  const digitado = campoValor.value;
+  const digitos = digitado.replace(/\D/g, "");
+  const digitosDepois = digitado.slice(campoValor.selectionStart).replace(/\D/g, "").length;
+  const apagouTudo = tipoEdicao.startsWith("delete") && Number(digitos) === 0;
+
+  preencherCampoValor(apagouTudo ? "" : digitos, digitosDepois);
+  campoValor.setCustomValidity("");
+}
+
+campoValor.addEventListener("input", (evento) => aplicarMascara(evento.inputType || ""));
+
+campoValor.addEventListener("beforeinput", (evento) => {
+  const cursor = campoValor.selectionStart;
+  if (!evento.cancelable || cursor !== campoValor.selectionEnd) {
+    return;
+  }
+
+  const apagarAtras = evento.inputType === "deleteContentBackward";
+  if (!apagarAtras && evento.inputType !== "deleteContentForward") {
+    return;
+  }
+
+  const separador = campoValor.value.charAt(apagarAtras ? cursor - 1 : cursor);
+  if (separador === "." || separador === ",") {
+    evento.preventDefault();
+    const inicio = apagarAtras ? cursor - 2 : cursor;
+    campoValor.setRangeText("", inicio, inicio + 2, "end");
+    aplicarMascara(evento.inputType);
+  }
+});
+
+campoValor.addEventListener("paste", (evento) => {
+  evento.preventDefault();
+  const colado = evento.clipboardData.getData("text").trim().replace(/^R\$\s*/, "");
+  const partes = colado.match(/^(\d+|\d{1,3}(?:\.\d{3})+)(?:,(\d{1,2}))?$/) ||
+    colado.match(/^(\d+)\.(\d{1,2})$/);
+
+  if (!partes) {
+    campoValor.setCustomValidity("Cole um valor em reais, por exemplo R$ 30,00.");
+    campoValor.reportValidity();
+    return;
+  }
+
+  const digitos = partes[1].replace(/\./g, "") + (partes[2] || "").padEnd(2, "0");
+  if (Number(digitos) > valorMaximo) {
+    campoValor.setCustomValidity("O valor máximo é R$ 99.999.999,99.");
+    campoValor.reportValidity();
+    return;
+  }
+
+  preencherCampoValor(digitos);
+  campoValor.setCustomValidity("");
+});
 
 formulario.addEventListener("submit", (evento) => {
   evento.preventDefault();
-  const entrada = campoValor.value.trim();
-  const formatoValido = /^\d{1,8}([,.]\d{1,2})?$/.test(entrada);
-  const valor = Math.round(Number(entrada.replace(",", ".")) * 100);
+  const valor = Number(campoValor.value.replace(/\D/g, ""));
 
-  if (!formatoValido || valor <= 0) {
+  if (valor <= 0 || valor > valorMaximo) {
     campoValor.setCustomValidity("Informe um valor maior que zero, por exemplo 30,00.");
     campoValor.reportValidity();
     return;

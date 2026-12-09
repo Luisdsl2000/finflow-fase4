@@ -8,7 +8,7 @@ Extraia os arquivos mantendo as pastas e abra `index.html` no navegador. O CSS c
 
 ## Como testar
 
-1. Selecione **Adicionar gasto**, escolha **Transporte** e informe **30,00**.
+1. Selecione **Adicionar gasto**, escolha **Transporte** e digite **3000** no campo de valor. A máscara exibe **30,00**.
 2. Escolha **Registrar gasto**. O total passa de R$ 1.850,00 para R$ 1.880,00, o saldo disponível cai para R$ 620,00 e o excesso de Transporte passa para R$ 50,00.
 3. Use **Conferir gastos** para ir à categoria. Use **Ocultar valores** e **Mostrar valores** para alternar a exibição.
 4. Recarregue a página para voltar aos dados iniciais da simulação.

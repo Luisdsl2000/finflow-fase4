@@ -57,7 +57,8 @@
           </div>
           <div>
             <label for="valor-gasto" class="text-sm font-semibold">Valor (R$)</label>
-            <input id="valor-gasto" class="campo" type="text" inputmode="decimal" maxlength="12" placeholder="30,00" required>
+            <input id="valor-gasto" class="campo" type="text" inputmode="numeric" maxlength="13" placeholder="0,00" aria-describedby="ajuda-valor" required>
+            <p id="ajuda-valor" class="mt-1 text-sm text-suave">Para informar R$ 30,00, digite 3000.</p>
           </div>
           <div class="flex flex-wrap gap-2 sm:col-span-2">
             <button class="botao botao-primario" type="submit">Registrar gasto</button>
