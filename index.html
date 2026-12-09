@@ -24,6 +24,7 @@
     <header class="flex flex-wrap items-center justify-between gap-3 border-b border-linha bg-white px-4 py-3 sm:px-8">
       <p class="text-sm text-suave">Resumo / <time datetime="2026-10">Outubro de 2026</time></p>
       <button id="alternar-valores" class="botao botao-secundario" type="button" aria-controls="painel-financeiro" hidden>Ocultar valores</button>
+      <span id="status-visibilidade" class="sr-only" role="status"></span>
     </header>
 
     <main id="resumo" tabindex="-1" class="mx-auto max-w-[1260px] px-4 py-6 sm:px-8 sm:py-8">
@@ -70,7 +71,7 @@
       <div id="painel-financeiro" class="mt-5 grid gap-5">
         <section id="alerta-limite" class="flex flex-col gap-3 rounded-xl bg-alerta p-4 sm:p-5 md:flex-row md:items-center md:justify-between" aria-labelledby="titulo-alerta">
           <div>
-            <h2 id="titulo-alerta" class="font-bold text-alerta-texto"><span id="categoria-alerta">Transporte</span> excedeu o limite<span id="valor-alerta" data-valor> em R$ 20,00</span></h2>
+            <h2 id="titulo-alerta" class="font-bold text-alerta-texto"><span id="categoria-alerta">Transporte</span> excedeu o limite<span id="valor-alerta" data-valor="moeda"> em R$ 20,00</span></h2>
             <p id="detalhe-alerta" data-valor class="mt-1 text-sm text-alerta-texto">Você gastou R$ 420,00 de R$ 400,00 previstos (105% do limite).</p>
           </div>
           <a id="conferir-gastos" class="botao botao-secundario shrink-0" href="#transporte">Conferir gastos</a>
@@ -81,11 +82,11 @@
           <dl class="grid gap-5 sm:grid-cols-[1.4fr_1fr_1fr] sm:items-center">
             <div>
               <dt class="rotulo">Gastos de outubro</dt>
-              <dd id="gasto-total" data-valor class="mt-1 break-words text-3xl font-bold tracking-tight md:text-4xl xl:text-5xl">R$ 1.850,00</dd>
+              <dd id="gasto-total" data-valor="moeda" class="mt-1 break-words text-3xl font-bold tracking-tight md:text-4xl xl:text-5xl">R$ 1.850,00</dd>
             </div>
             <div>
               <dt id="rotulo-saldo" class="rotulo">Disponível no limite geral</dt>
-              <dd id="saldo-geral" data-valor class="mt-1 break-words text-xl font-bold md:text-2xl">R$ 650,00</dd>
+              <dd id="saldo-geral" data-valor="moeda" class="mt-1 break-words text-xl font-bold md:text-2xl">R$ 650,00</dd>
             </div>
             <div>
               <dt id="total-registros" class="text-xl font-bold md:text-2xl">24 registros</dt>
@@ -99,26 +100,26 @@
           <div class="mt-4 grid gap-3 md:grid-cols-3">
             <article class="cartao-meta">
               <h3 class="rotulo">Limite geral do mês</h3>
-              <p id="saldo-meta" data-valor class="numero-meta">R$ 650,00</p>
+              <p id="saldo-meta" data-valor="moeda" class="numero-meta">R$ 650,00</p>
               <p id="situacao-meta" class="text-sm text-suave">disponíveis neste mês</p>
               <progress id="uso-limite-geral" data-valor value="185000" max="250000" aria-label="Uso do limite geral do mês"></progress>
-              <p id="valores-meta" data-valor class="text-sm text-suave">R$ 1.850,00 de R$ 2.500,00</p>
+              <p id="valores-meta" data-valor="moeda" class="text-sm text-suave">R$ 1.850,00 de R$ 2.500,00</p>
               <p id="percentual-meta" data-valor class="mt-2 text-sm font-bold">74% do limite usado</p>
             </article>
             <article class="cartao-meta">
               <h3 class="rotulo">Viagem com a galera</h3>
-              <p data-valor class="numero-meta">R$ 900,00</p>
+              <p data-valor="moeda" class="numero-meta">R$ 900,00</p>
               <p class="text-sm text-suave">faltam para a viagem</p>
               <progress data-valor value="600" max="1500" aria-label="Progresso para a viagem"></progress>
-              <p data-valor class="text-sm text-suave">R$ 600,00 de R$ 1.500,00</p>
+              <p data-valor="moeda" class="text-sm text-suave">R$ 600,00 de R$ 1.500,00</p>
               <p data-valor class="mt-2 text-sm font-bold">40% da meta alcançada</p>
             </article>
             <article class="cartao-meta">
               <h3 class="rotulo">Minha reserva</h3>
-              <p data-valor class="numero-meta">R$ 2.100,00</p>
+              <p data-valor="moeda" class="numero-meta">R$ 2.100,00</p>
               <p class="text-sm text-suave">faltam para a reserva</p>
               <progress data-valor value="900" max="3000" aria-label="Progresso da reserva"></progress>
-              <p data-valor class="text-sm text-suave">R$ 900,00 de R$ 3.000,00</p>
+              <p data-valor="moeda" class="text-sm text-suave">R$ 900,00 de R$ 3.000,00</p>
               <p data-valor class="mt-2 text-sm font-bold">30% da meta alcançada</p>
             </article>
           </div>
@@ -132,7 +133,7 @@
               <article id="alimentacao" class="categoria" tabindex="-1" data-categoria data-gasto="80000" data-limite="120000">
                 <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <h3 class="font-semibold">Alimentação</h3>
-                  <p data-valor class="font-semibold"><span data-total>R$ 800,00</span> <span data-parcela class="text-sm font-normal text-suave">· 43% dos gastos</span></p>
+                  <p data-valor="moeda" class="font-semibold"><span data-total>R$ 800,00</span> <span data-parcela class="text-sm font-normal text-suave">· 43% dos gastos</span></p>
                 </div>
                 <progress data-valor value="80000" max="120000" aria-label="Uso do limite de alimentação"></progress>
                 <p data-valor data-situacao class="text-sm">66,7% do limite · R$ 400,00 disponíveis</p>
@@ -141,7 +142,7 @@
               <article id="transporte" class="categoria acima-limite" tabindex="-1" data-categoria data-gasto="42000" data-limite="40000">
                 <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <h3 class="font-semibold">Transporte</h3>
-                  <p data-valor class="font-semibold"><span data-total>R$ 420,00</span> <span data-parcela class="text-sm font-normal text-suave">· 23% dos gastos</span></p>
+                  <p data-valor="moeda" class="font-semibold"><span data-total>R$ 420,00</span> <span data-parcela class="text-sm font-normal text-suave">· 23% dos gastos</span></p>
                 </div>
                 <progress data-valor value="40000" max="40000" aria-label="Uso do limite de transporte"></progress>
                 <p data-valor data-situacao class="text-sm">105% do limite · R$ 20,00 acima</p>
@@ -150,7 +151,7 @@
               <article id="lazer" class="categoria" tabindex="-1" data-categoria data-gasto="33000" data-limite="60000">
                 <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <h3 class="font-semibold">Lazer</h3>
-                  <p data-valor class="font-semibold"><span data-total>R$ 330,00</span> <span data-parcela class="text-sm font-normal text-suave">· 18% dos gastos</span></p>
+                  <p data-valor="moeda" class="font-semibold"><span data-total>R$ 330,00</span> <span data-parcela class="text-sm font-normal text-suave">· 18% dos gastos</span></p>
                 </div>
                 <progress data-valor value="33000" max="60000" aria-label="Uso do limite de lazer"></progress>
                 <p data-valor data-situacao class="text-sm">55% do limite · R$ 270,00 disponíveis</p>
@@ -159,7 +160,7 @@
               <article id="outros" class="categoria" tabindex="-1" data-categoria data-gasto="30000">
                 <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <h3 class="font-semibold">Outros</h3>
-                  <p data-valor class="font-semibold"><span data-total>R$ 300,00</span> <span data-parcela class="text-sm font-normal text-suave">· 16% dos gastos</span></p>
+                  <p data-valor="moeda" class="font-semibold"><span data-total>R$ 300,00</span> <span data-parcela class="text-sm font-normal text-suave">· 16% dos gastos</span></p>
                 </div>
                 <p class="mt-1 text-sm text-suave">Sem limite definido</p>
               </article>

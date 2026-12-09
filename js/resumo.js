@@ -4,6 +4,7 @@ const botaoGasto = document.getElementById("abrir-gasto");
 const formulario = document.getElementById("formulario-gasto");
 const painelGasto = document.getElementById("novo-gasto");
 const painelFinanceiro = document.getElementById("painel-financeiro");
+const valoresFinanceiros = painelFinanceiro.querySelectorAll("[data-valor]");
 const botaoValores = document.getElementById("alternar-valores");
 const barraGeral = document.getElementById("uso-limite-geral");
 
@@ -137,7 +138,11 @@ formulario.addEventListener("submit", (evento) => {
 
 botaoValores.addEventListener("click", () => {
   const ocultos = painelFinanceiro.classList.toggle("valores-ocultos");
+  for (const valor of valoresFinanceiros) {
+    valor.setAttribute("aria-hidden", String(ocultos));
+  }
   botaoValores.textContent = ocultos ? "Mostrar valores" : "Ocultar valores";
+  texto("status-visibilidade", ocultos ? "Valores financeiros ocultos." : "Valores financeiros visíveis.");
 });
 
 atualizarResumo();

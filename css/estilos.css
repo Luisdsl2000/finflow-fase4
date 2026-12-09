@@ -701,8 +701,42 @@ progress::-moz-progress-bar {
   border-radius: 999px;
   background: var(--cor-barra, var(--color-acao));
 }
-.valores-ocultos [data-valor] {
+.valores-ocultos [data-valor]:not(progress) {
+  position: relative;
   visibility: hidden;
+}
+.valores-ocultos [data-valor]:where(:not(progress))::after {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0;
+  transform: translateY(-50%);
+  visibility: visible;
+  content: "••••";
+  padding: 0.23em 0.48em;
+  border-radius: 0.35em;
+  background: #e8eefc;
+  color: #375483;
+  font-size: 0.78em;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.valores-ocultos [data-valor="moeda"]::after {
+  content: "R$ ••••";
+}
+.valores-ocultos #valor-alerta::after {
+  inset-inline-start: 0.4em;
+}
+.valores-ocultos .categoria [data-valor="moeda"] {
+  margin-inline-start: auto;
+}
+.valores-ocultos .categoria [data-valor="moeda"]::after {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+.valores-ocultos progress[data-valor] {
+  --cor-barra: transparent;
 }
 @property --tw-border-style {
   syntax: "*";
