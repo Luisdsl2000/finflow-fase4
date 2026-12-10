@@ -79,6 +79,10 @@
     @apply mt-4 rounded-xl border border-linha bg-realce px-4 py-3 text-sm font-semibold text-tinta;
   }
 
+  .lista-lancamentos li {
+    @apply mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-linha pt-2 text-sm;
+  }
+
   .categoria:target {
     @apply border-acao bg-blue-50;
   }

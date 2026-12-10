@@ -4,14 +4,18 @@ const botaoGasto = document.getElementById("abrir-gasto");
 const formulario = document.getElementById("formulario-gasto");
 const painelGasto = document.getElementById("novo-gasto");
 const painelFinanceiro = document.getElementById("painel-financeiro");
-const valoresFinanceiros = painelFinanceiro.querySelectorAll("[data-valor]");
+const painelLancamentos = document.getElementById("lancamentos-categoria");
+const listaLancamentos = document.getElementById("lista-lancamentos");
+const avisoSemLancamentos = document.getElementById("sem-lancamentos");
 const botaoValores = document.getElementById("alternar-valores");
 const barraGeral = document.getElementById("uso-limite-geral");
 
 // Guardamos os valores em centavos para somar gastos sem erros de arredondamento.
 const limiteGeral = barraGeral.max;
 const registrosImportados = 18;
-let registrosManuais = 6;
+const registrosManuaisIniciais = 6;
+let valoresOcultos = false;
+let ultimoRegistro = null;
 
 const moeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 const numero = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
@@ -23,9 +27,10 @@ const valorMaximo = 9_999_999_999;
 
 const categorias = Array.from(document.querySelectorAll("[data-categoria]"), (cartao) => ({
   cartao,
-  nome: cartao.querySelector("h3").textContent,
-  gasto: Number(cartao.dataset.gasto),
-  limite: Number(cartao.dataset.limite || 0)
+  nome: cartao.querySelector("h3").textContent.trim(),
+  gastoInicial: Number(cartao.dataset.gasto),
+  limite: Number(cartao.dataset.limite || 0),
+  lancamentos: []
 }));
 
 function emReais(centavos) {
@@ -43,8 +48,15 @@ function texto(id, mensagem) {
 
 function atualizarResumo() {
   let gastoTotal = 0;
-  for (const categoria of categorias) {
+  let registrosManuais = registrosManuaisIniciais;
+  const resumoCategorias = categorias.map((categoria) => ({
+    ...categoria,
+    gasto: categoria.lancamentos.reduce((total, valor) => total + valor, categoria.gastoInicial)
+  }));
+
+  for (const categoria of resumoCategorias) {
     gastoTotal += categoria.gasto;
+    registrosManuais += categoria.lancamentos.length;
   }
 
   const saldo = limiteGeral - gastoTotal;
@@ -64,7 +76,7 @@ function atualizarResumo() {
   let categoriaDoAlerta = null;
   let maiorExcesso = 0;
 
-  for (const categoria of categorias) {
+  for (const categoria of resumoCategorias) {
     const { cartao, gasto, limite } = categoria;
     cartao.querySelector("[data-total]").textContent = emReais(gasto);
     cartao.querySelector("[data-parcela]").textContent = percentual(gasto, gastoTotal, 0) + " dos gastos";
@@ -97,13 +109,62 @@ function atualizarResumo() {
       " previstos (" + percentual(gasto, limite) + " do limite).");
     document.getElementById("conferir-gastos").href = "#" + cartao.id;
   }
+
+  return saldo;
+}
+
+function mostrarLancamentos() {
+  const idCategoria = window.location.hash.slice(1);
+  const categoria = categorias.find((item) => item.cartao.id === idCategoria);
+
+  painelLancamentos.hidden = !categoria;
+  if (!categoria) {
+    return;
+  }
+
+  if (painelLancamentos.parentElement !== categoria.cartao) {
+    categoria.cartao.append(painelLancamentos);
+  }
+  avisoSemLancamentos.hidden = categoria.lancamentos.length > 0;
+  listaLancamentos.replaceChildren();
+
+  categoria.lancamentos.forEach((valor, indice) => {
+    const linha = document.createElement("li");
+    const rotulo = document.createElement("span");
+    const quantia = document.createElement("strong");
+
+    rotulo.textContent = "Gasto " + (indice + 1);
+    quantia.textContent = emReais(valor);
+    quantia.dataset.valor = "moeda";
+    quantia.setAttribute("aria-hidden", String(valoresOcultos));
+    linha.append(rotulo, quantia);
+    listaLancamentos.append(linha);
+  });
+}
+
+function mostrarConfirmacao() {
+  if (!ultimoRegistro) {
+    texto("status-gasto", "");
+    return;
+  }
+
+  const { nome, valor, saldo } = ultimoRegistro;
+  if (valoresOcultos) {
+    texto("status-gasto", "Gasto registrado em " + nome + ".");
+    return;
+  }
+
+  const situacao = saldo < 0 ? "Acima do limite geral: " : "Saldo disponível: ";
+  texto("status-gasto", emReais(valor) + " registrado em " + nome + ". " +
+    situacao + emReais(Math.abs(saldo)) + ".");
 }
 
 function mostrarFormulario(aberto) {
   painelGasto.hidden = !aberto;
   botaoGasto.setAttribute("aria-expanded", String(aberto));
   if (aberto) {
-    texto("status-gasto", "");
+    ultimoRegistro = null;
+    mostrarConfirmacao();
     campoCategoria.focus();
   } else {
     formulario.reset();
@@ -195,22 +256,27 @@ formulario.addEventListener("submit", (evento) => {
     return;
   }
 
-  categoria.gasto += valor;
-  registrosManuais += 1;
-  atualizarResumo();
+  categoria.lancamentos.push(valor);
+  const saldo = atualizarResumo();
+  ultimoRegistro = { nome: categoria.nome, valor, saldo };
   mostrarFormulario(false);
-  texto("status-gasto", "Gasto registrado em " + categoria.nome + ".");
+  mostrarLancamentos();
+  mostrarConfirmacao();
 });
 
 botaoValores.addEventListener("click", () => {
-  const ocultos = painelFinanceiro.classList.toggle("valores-ocultos");
-  for (const valor of valoresFinanceiros) {
-    valor.setAttribute("aria-hidden", String(ocultos));
+  valoresOcultos = painelFinanceiro.classList.toggle("valores-ocultos");
+  for (const valor of painelFinanceiro.querySelectorAll("[data-valor]")) {
+    valor.setAttribute("aria-hidden", String(valoresOcultos));
   }
-  botaoValores.textContent = ocultos ? "Mostrar valores" : "Ocultar valores";
-  texto("status-visibilidade", ocultos ? "Valores financeiros ocultos." : "Valores financeiros visíveis.");
+  botaoValores.textContent = valoresOcultos ? "Mostrar valores" : "Ocultar valores";
+  texto("status-visibilidade", valoresOcultos ? "Valores financeiros ocultos." : "Valores financeiros visíveis.");
+  mostrarConfirmacao();
 });
 
+window.addEventListener("hashchange", mostrarLancamentos);
+
 atualizarResumo();
+mostrarLancamentos();
 botaoGasto.hidden = false;
 botaoValores.hidden = false;
