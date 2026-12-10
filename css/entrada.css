@@ -2,21 +2,21 @@
 @source "../index.html";
 
 @theme {
-  --color-fundo: #f3f5fb;
-  --color-menu: #121629;
-  --color-tinta: #17213a;
-  --color-suave: #4e5d75;
+  --color-fundo: #f4f6fb;
+  --color-menu: #101528;
+  --color-tinta: #17213b;
+  --color-suave: #475469;
   --color-acao: #2753db;
-  --color-linha: #d8e0ef;
-  --color-alerta: #fff0e4;
-  --color-alerta-texto: #853419;
+  --color-linha: #dfe5f1;
+  --color-alerta: #fff0e6;
+  --color-realce: #eaf0ff;
   --color-excesso: #a32540;
   --color-contai: #5a3db4;
 }
 
 @layer components {
   .nav-link {
-    @apply rounded-xl px-3 py-2.5 font-semibold hover:bg-white/15;
+    @apply inline-flex items-center gap-2 rounded-xl px-3 py-2.5 font-semibold hover:bg-white/15 lg:min-h-12;
   }
 
   .nav-link[aria-current] {
@@ -52,15 +52,31 @@
   }
 
   .cartao-meta {
-    @apply min-w-0 rounded-2xl bg-fundo p-4;
+    @apply min-w-0 rounded-[20px] bg-fundo p-4;
   }
 
   .numero-meta {
-    @apply mt-2 break-words text-2xl font-bold tracking-tight;
+    @apply mt-3 break-words text-2xl font-semibold tracking-tight sm:text-[28px];
   }
 
   .categoria {
-    @apply min-w-0 scroll-mt-4 rounded-xl border border-transparent px-3 py-2;
+    @apply min-w-0 scroll-mt-4 rounded-xl border border-transparent px-2 py-2.5 sm:px-3;
+  }
+
+  .linha-categoria {
+    @apply flex flex-wrap items-center justify-between gap-x-3 gap-y-2;
+  }
+
+  .icone-categoria {
+    @apply grid size-10 shrink-0 place-items-center rounded-xl bg-realce sm:size-12 sm:rounded-2xl;
+  }
+
+  .valor-categoria {
+    @apply ml-auto text-right text-sm font-semibold;
+  }
+
+  .confirmacao:not(:empty) {
+    @apply mt-4 rounded-xl border border-linha bg-realce px-4 py-3 text-sm font-semibold text-tinta;
   }
 
   .categoria:target {

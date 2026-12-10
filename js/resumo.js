@@ -67,7 +67,7 @@ function atualizarResumo() {
   for (const categoria of categorias) {
     const { cartao, gasto, limite } = categoria;
     cartao.querySelector("[data-total]").textContent = emReais(gasto);
-    cartao.querySelector("[data-parcela]").textContent = "· " + percentual(gasto, gastoTotal, 0) + " dos gastos";
+    cartao.querySelector("[data-parcela]").textContent = percentual(gasto, gastoTotal, 0) + " dos gastos";
 
     if (limite === 0) {
       continue;

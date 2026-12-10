@@ -7,21 +7,21 @@
   <link rel="stylesheet" href="css/estilos.css">
   <script src="js/resumo.js" defer></script>
 </head>
-<body class="min-h-screen bg-fundo text-tinta lg:grid lg:grid-cols-[224px_minmax(0,1fr)]">
+<body class="min-h-screen bg-fundo text-tinta lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
   <a class="sr-only focus:not-sr-only" href="#resumo">Pular para o resumo</a>
 
   <aside class="bg-menu p-4 text-white sm:p-6">
-    <a href="#resumo" class="inline-block text-2xl font-bold tracking-tight">FinFlow</a>
+    <a href="#resumo" class="inline-flex items-center gap-2 text-2xl font-semibold tracking-tight"><img src="img/carteira.svg" width="24" height="24" alt="" class="shrink-0"> FinFlow</a>
     <p class="mt-1 text-sm text-slate-300">Seu dinheiro. Seu ritmo.</p>
     <nav aria-label="Navegação do Resumo" class="mt-5 flex flex-wrap gap-2 text-sm lg:flex-col">
-      <a class="nav-link bg-acao" href="#resumo" aria-current="page">Resumo</a>
-      <a class="nav-link" href="#minhas-metas">Minhas metas</a>
-      <a class="nav-link" href="#gastos-categoria">Gastos por categoria</a>
+      <a class="nav-link" href="#resumo" aria-current="page"><img src="img/inicio.svg" width="20" height="20" alt="" class="shrink-0"> Resumo</a>
+      <a class="nav-link" href="#minhas-metas"><img src="img/meta-nav.svg" width="20" height="20" alt="" class="shrink-0"> Minhas metas</a>
+      <a class="nav-link" href="#gastos-categoria"><img src="img/gastos-nav.svg" width="20" height="20" alt="" class="shrink-0"> Gastos por categoria</a>
     </nav>
   </aside>
 
   <div class="min-w-0">
-    <header class="flex flex-wrap items-center justify-between gap-3 border-b border-linha bg-white px-4 py-3 sm:px-8">
+    <header class="flex flex-wrap items-center justify-between gap-3 border-b border-linha bg-white px-4 py-3 sm:min-h-20 sm:px-8">
       <p class="text-sm text-suave">Resumo / <time datetime="2026-10">Outubro de 2026</time></p>
       <button id="alternar-valores" class="botao botao-secundario" type="button" aria-controls="painel-financeiro" hidden>Ocultar valores</button>
       <span id="status-visibilidade" class="sr-only" role="status"></span>
@@ -43,7 +43,6 @@
 
       <section id="novo-gasto" class="painel mt-5" aria-labelledby="titulo-novo-gasto" hidden>
         <h2 id="titulo-novo-gasto" class="titulo-bloco">Adicionar gasto</h2>
-        <p class="mt-1 text-sm text-suave">Os lançamentos desta simulação são reiniciados ao recarregar a página.</p>
         <form id="formulario-gasto" class="mt-4 grid gap-4 sm:grid-cols-2">
           <div>
             <label for="categoria-gasto" class="text-sm font-semibold">Categoria</label>
@@ -58,7 +57,7 @@
           <div>
             <label for="valor-gasto" class="text-sm font-semibold">Valor (R$)</label>
             <input id="valor-gasto" class="campo" type="text" inputmode="numeric" maxlength="13" placeholder="0,00" aria-describedby="ajuda-valor" required>
-            <p id="ajuda-valor" class="mt-1 text-sm text-suave">Para informar R$ 30,00, digite 3000.</p>
+            <p id="ajuda-valor" class="mt-1 text-sm text-suave">Os dois últimos dígitos são os centavos.</p>
           </div>
           <div class="flex flex-wrap gap-2 sm:col-span-2">
             <button class="botao botao-primario" type="submit">Registrar gasto</button>
@@ -67,20 +66,23 @@
         </form>
       </section>
 
-      <p id="status-gasto" class="text-sm font-semibold text-acao empty:mt-0 not-empty:mt-4" role="status"></p>
+      <p id="status-gasto" class="confirmacao" role="status"></p>
 
-      <div id="painel-financeiro" class="mt-5 grid gap-5">
+      <div id="painel-financeiro" class="mt-5 grid gap-5 lg:gap-6">
         <section id="alerta-limite" class="flex flex-col gap-3 rounded-xl bg-alerta p-4 sm:p-5 md:flex-row md:items-center md:justify-between" aria-labelledby="titulo-alerta">
-          <div>
-            <h2 id="titulo-alerta" class="font-bold text-alerta-texto"><span id="categoria-alerta">Transporte</span> excedeu o limite<span id="valor-alerta" data-valor="moeda"> em R$ 20,00</span></h2>
-            <p id="detalhe-alerta" data-valor class="mt-1 text-sm text-alerta-texto">Você gastou R$ 420,00 de R$ 400,00 previstos (105% do limite).</p>
+          <div class="flex min-w-0 items-start gap-3 sm:gap-4">
+            <img src="img/alerta.svg" width="24" height="24" alt="" class="shrink-0">
+            <div class="min-w-0">
+              <h2 id="titulo-alerta" class="break-words font-semibold sm:text-lg"><span id="categoria-alerta">Transporte</span> excedeu o limite<span id="valor-alerta" data-valor="moeda"> em R$ 20,00</span></h2>
+              <p id="detalhe-alerta" data-valor class="mt-1 text-sm text-suave">Você gastou R$ 420,00 de R$ 400,00 previstos (105% do limite).</p>
+            </div>
           </div>
           <a id="conferir-gastos" class="botao botao-secundario shrink-0" href="#transporte">Conferir gastos</a>
         </section>
 
         <section class="painel" aria-labelledby="titulo-gastos">
           <h2 id="titulo-gastos" class="sr-only">Gastos de outubro</h2>
-          <dl class="grid gap-5 sm:grid-cols-[1.4fr_1fr_1fr] sm:items-center">
+          <dl class="grid gap-5 sm:grid-cols-[1.4fr_1fr_1fr] sm:items-center md:min-h-24">
             <div>
               <dt class="rotulo">Gastos de outubro</dt>
               <dd id="gasto-total" data-valor="moeda" class="mt-1 break-words text-3xl font-bold tracking-tight md:text-4xl xl:text-5xl">R$ 1.850,00</dd>
@@ -98,9 +100,9 @@
 
         <section id="minhas-metas" class="painel scroll-mt-4" aria-labelledby="titulo-metas">
           <h2 id="titulo-metas" class="titulo-bloco">Minhas metas</h2>
-          <div class="mt-4 grid gap-3 md:grid-cols-3">
+          <div class="mt-4 grid gap-4 md:grid-cols-3">
             <article class="cartao-meta">
-              <h3 class="rotulo">Limite geral do mês</h3>
+              <h3 class="rotulo flex items-center gap-2"><img src="img/limite.svg" width="20" height="20" alt="" class="shrink-0"> Limite geral do mês</h3>
               <p id="saldo-meta" data-valor="moeda" class="numero-meta">R$ 650,00</p>
               <p id="situacao-meta" class="text-sm text-suave">disponíveis neste mês</p>
               <progress id="uso-limite-geral" data-valor value="185000" max="250000" aria-label="Uso do limite geral do mês"></progress>
@@ -108,7 +110,7 @@
               <p id="percentual-meta" data-valor class="mt-2 text-sm font-bold">74% do limite usado</p>
             </article>
             <article class="cartao-meta">
-              <h3 class="rotulo">Viagem com a galera</h3>
+              <h3 class="rotulo flex items-center gap-2"><img src="img/viagem.svg" width="20" height="20" alt="" class="shrink-0"> Viagem com a galera</h3>
               <p data-valor="moeda" class="numero-meta">R$ 900,00</p>
               <p class="text-sm text-suave">faltam para a viagem</p>
               <progress data-valor value="600" max="1500" aria-label="Progresso para a viagem"></progress>
@@ -116,7 +118,7 @@
               <p data-valor class="mt-2 text-sm font-bold">40% da meta alcançada</p>
             </article>
             <article class="cartao-meta">
-              <h3 class="rotulo">Minha reserva</h3>
+              <h3 class="rotulo flex items-center gap-2"><img src="img/reserva.svg" width="20" height="20" alt="" class="shrink-0"> Minha reserva</h3>
               <p data-valor="moeda" class="numero-meta">R$ 2.100,00</p>
               <p class="text-sm text-suave">faltam para a reserva</p>
               <progress data-valor value="900" max="3000" aria-label="Progresso da reserva"></progress>
@@ -126,50 +128,85 @@
           </div>
         </section>
 
-        <div class="grid items-start gap-5 xl:grid-cols-[2fr_1fr]">
+        <div class="grid items-start gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] xl:gap-6">
           <section id="gastos-categoria" class="painel scroll-mt-4" aria-labelledby="titulo-categorias">
             <h2 id="titulo-categorias" class="titulo-bloco">Seus gastos por categoria</h2>
             <p class="mt-2 text-sm text-suave">As barras mostram quanto do limite de cada categoria foi usado.</p>
             <div class="mt-4 grid gap-2">
               <article id="alimentacao" class="categoria" tabindex="-1" data-categoria data-gasto="80000" data-limite="120000">
-                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 class="font-semibold">Alimentação</h3>
-                  <p data-valor="moeda" class="font-semibold"><span data-total>R$ 800,00</span> <span data-parcela class="text-sm font-normal text-suave">· 43% dos gastos</span></p>
+                <div class="linha-categoria">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <span class="icone-categoria"><img src="img/alimentacao.svg" width="24" height="24" alt="" class="shrink-0"></span>
+                    <div>
+                      <h3 class="font-semibold">Alimentação</h3>
+                      <p class="mt-0.5 text-xs text-suave">Limite de <span data-valor="moeda">R$ 1.200,00</span></p>
+                    </div>
+                  </div>
+                  <p data-valor="moeda" class="valor-categoria">
+                    <span data-total class="block">R$ 800,00</span>
+                    <span data-parcela class="block text-xs font-normal text-suave">43% dos gastos</span>
+                  </p>
                 </div>
                 <progress data-valor value="80000" max="120000" aria-label="Uso do limite de alimentação"></progress>
                 <p data-valor data-situacao class="text-sm">66,7% do limite · R$ 400,00 disponíveis</p>
               </article>
 
               <article id="transporte" class="categoria acima-limite" tabindex="-1" data-categoria data-gasto="42000" data-limite="40000">
-                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 class="font-semibold">Transporte</h3>
-                  <p data-valor="moeda" class="font-semibold"><span data-total>R$ 420,00</span> <span data-parcela class="text-sm font-normal text-suave">· 23% dos gastos</span></p>
+                <div class="linha-categoria">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <span class="icone-categoria"><img src="img/transporte.svg" width="24" height="24" alt="" class="shrink-0"></span>
+                    <div>
+                      <h3 class="font-semibold">Transporte</h3>
+                      <p class="mt-0.5 text-xs text-suave">Limite de <span data-valor="moeda">R$ 400,00</span></p>
+                    </div>
+                  </div>
+                  <p data-valor="moeda" class="valor-categoria">
+                    <span data-total class="block">R$ 420,00</span>
+                    <span data-parcela class="block text-xs font-normal text-suave">23% dos gastos</span>
+                  </p>
                 </div>
                 <progress data-valor value="40000" max="40000" aria-label="Uso do limite de transporte"></progress>
                 <p data-valor data-situacao class="text-sm">105% do limite · R$ 20,00 acima</p>
               </article>
 
               <article id="lazer" class="categoria" tabindex="-1" data-categoria data-gasto="33000" data-limite="60000">
-                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 class="font-semibold">Lazer</h3>
-                  <p data-valor="moeda" class="font-semibold"><span data-total>R$ 330,00</span> <span data-parcela class="text-sm font-normal text-suave">· 18% dos gastos</span></p>
+                <div class="linha-categoria">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <span class="icone-categoria"><img src="img/lazer.svg" width="24" height="24" alt="" class="shrink-0"></span>
+                    <div>
+                      <h3 class="font-semibold">Lazer</h3>
+                      <p class="mt-0.5 text-xs text-suave">Limite de <span data-valor="moeda">R$ 600,00</span></p>
+                    </div>
+                  </div>
+                  <p data-valor="moeda" class="valor-categoria">
+                    <span data-total class="block">R$ 330,00</span>
+                    <span data-parcela class="block text-xs font-normal text-suave">18% dos gastos</span>
+                  </p>
                 </div>
                 <progress data-valor value="33000" max="60000" aria-label="Uso do limite de lazer"></progress>
                 <p data-valor data-situacao class="text-sm">55% do limite · R$ 270,00 disponíveis</p>
               </article>
 
               <article id="outros" class="categoria" tabindex="-1" data-categoria data-gasto="30000">
-                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 class="font-semibold">Outros</h3>
-                  <p data-valor="moeda" class="font-semibold"><span data-total>R$ 300,00</span> <span data-parcela class="text-sm font-normal text-suave">· 16% dos gastos</span></p>
+                <div class="linha-categoria">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <span class="icone-categoria"><img src="img/outros.svg" width="24" height="24" alt="" class="shrink-0"></span>
+                    <div>
+                      <h3 class="font-semibold">Outros</h3>
+                      <p class="mt-0.5 text-xs text-suave">Sem limite definido</p>
+                    </div>
+                  </div>
+                  <p data-valor="moeda" class="valor-categoria">
+                    <span data-total class="block">R$ 300,00</span>
+                    <span data-parcela class="block text-xs font-normal text-suave">16% dos gastos</span>
+                  </p>
                 </div>
-                <p class="mt-1 text-sm text-suave">Sem limite definido</p>
               </article>
             </div>
           </section>
 
           <aside class="painel" aria-labelledby="titulo-contai">
-            <h2 id="titulo-contai" class="titulo-bloco text-contai">CONT.AI</h2>
+            <h2 id="titulo-contai" class="titulo-bloco flex items-center gap-3 text-contai"><img src="img/contai.svg" width="24" height="24" alt="" class="shrink-0"> CONT.AI</h2>
             <p class="mt-3 text-sm leading-relaxed text-suave">Ao ultrapassar um limite, confira os gastos da categoria antes de ajustar o orçamento.</p>
           </aside>
         </div>
