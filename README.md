@@ -1,23 +1,30 @@
-# FinFlow · Fase 4
+# FinFlow - Fase 4
 
-Atividade da Fase 4 da FIAP. A tela Resumo reúne os gastos de outubro de 2026, o limite mensal e as metas de economia. Os exemplos usam dados fictícios.
+Esta é a tela Resumo do FinFlow, o app de finanças pessoais que desenhei na Fase 2. A página usa HTML, CSS e Tailwind.
 
 ## Como abrir
 
-Extraia os arquivos mantendo as pastas e abra `index.html` no navegador. O CSS compilado e o JavaScript já acompanham o projeto.
+Extraia o ZIP e abra o `index.html` no navegador.
+
+## O que tem na tela
+
+- Gastos do mês e alertas por categoria.
+- Limite mensal, meta de viagem e reserva.
+- Gastos por categoria com barras de progresso.
+
+No teste, percebi que os valores sumiam ao clicar em **Ocultar valores**. Pedi uma indicação visual e agora aparece `R$ ••••` no lugar.
 
 ## Como testar
 
-1. Selecione **Adicionar gasto**, escolha **Transporte** e digite **3000** no campo de valor. A máscara exibe **30,00**.
-2. Escolha **Registrar gasto**. O total passa de R$ 1.850,00 para R$ 1.880,00, o saldo disponível cai para R$ 620,00 e o excesso de Transporte passa para R$ 50,00.
-3. Use **Conferir gastos** para ver o lançamento de R$ 30,00 em Transporte. A lista mostra os gastos acrescentados nesta sessão. Use **Ocultar valores** e **Mostrar valores** para alternar a exibição.
-4. Recarregue a página para voltar aos dados iniciais da simulação.
+Em **Adicionar gasto**, escolha **Transporte** e digite `3000` para registrar R$ 30,00. O total e o saldo mudam na hora. Em **Conferir gastos**, dá para ver o lançamento.
 
-## Como o código está organizado
+Os valores são fictícios. Recarregue a página para voltar aos valores iniciais.
 
-- `index.html` define o conteúdo e usa classes responsivas do Tailwind.
-- `css/entrada.css` contém a configuração e os estilos de origem. `css/estilos.css` é a folha compilada carregada pelo navegador.
-- `js/resumo.js` valida o formulário, soma os gastos em centavos e atualiza os indicadores, o alerta e a lista da categoria.
-- `img/` contém os ícones do protótipo em arquivos locais.
+## Arquivos
 
-Para editar os estilos com Node.js e npm, rode `npm ci` e depois `npm run build:css`.
+- `index.html` tem a estrutura da tela.
+- `css/entrada.css` é o CSS de origem. `css/estilos.css` é o compilado pelo Tailwind.
+- `js/resumo.js` cuida das interações do painel.
+- `img/` guarda os ícones.
+
+Para recompilar o CSS, use `npm ci` e `npm run build:css`.
